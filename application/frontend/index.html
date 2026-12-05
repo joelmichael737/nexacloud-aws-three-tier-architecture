@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NexaCloud Architecture - AWS Three-Tier Web Application Project">
+<meta name="theme-color" content="#06152b">
+<title>NexaCloud Architecture | AWS Three-Tier Project</title>
+<link rel="icon" type="image/png" href="assets/nexacloud-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+ <div class="nav-wrap">
+  <a class="brand" href="#home" aria-label="NexaCloud home">
+   <img src="assets/nexacloud-icon.png" alt="NexaCloud logo">
+   <span class="brand-name">NEXACLOUD<small>CLOUD ARCHITECTURE</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#vpc">VPC</a><a href="#compute">Compute</a><a href="#database">Database</a><a href="#services">Services</a>
+  </nav>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="hero-shade"></div>
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <p class="eyebrow"><span></span> AWS CLOUD PROJECT · SYDNEY REGION</p>
+   <h1>NEXACLOUD<br><em>Three-Tier AWS Architecture</em></h1>
+   <p class="hero-desc">A hands-on AWS project demonstrating secure networking, web hosting, backend API deployment, load balancing and private database connectivity.</p>
+   <div class="hero-actions"><a class="primary-btn" href="#architecture">Explore the Architecture <b>↓</b></a><a class="text-btn" href="#overview">Project Overview</a></div>
+  </div>
+  <div class="hero-tag"><b>3-TIER</b><span>AWS ARCHITECTURE</span></div>
+ </div>
+ <div class="hero-bottom"><span>VPC</span><i></i><span>EC2</span><i></i><span>ALB</span><i></i><span>RDS</span><i></i><span>HTTPS</span></div>
+</section>
+
+<section class="section overview" id="overview"><div class="container">
+ <div class="section-title"><div><label>01 / PROJECT OVERVIEW</label><h2>About the Project</h2></div><p>This hands-on project was built to develop practical knowledge of AWS cloud infrastructure, Linux administration, application deployment and troubleshooting.</p></div>
+ <div class="tier-cards">
+  <article><div class="card-no">01</div><div class="mini-icon">WEB</div><h3>Web Tier</h3><p>Apache web server on Amazon EC2 delivers the frontend built with HTML, CSS and JavaScript.</p></article>
+  <article><div class="card-no">02</div><div class="mini-icon">APP</div><h3>Application Tier</h3><p>Python Flask API runs on a private EC2 instance and processes application requests.</p></article>
+  <article><div class="card-no">03</div><div class="mini-icon">DB</div><h3>Database Tier</h3><p>Amazon RDS for MySQL stores application data inside private database subnets.</p></article>
+ </div>
+</div></section>
+
+<section class="section section-dark" id="architecture"><div class="container">
+ <div class="section-title"><div><label>02 / COMPLETE DESIGN</label><h2>Overall Project Architecture</h2></div><p>The complete request path from the internet to the database, showing how the three tiers communicate.</p></div>
+ <figure class="architecture-frame"><img src="diagrams/01-overall-architecture.svg" alt="Overall three-tier AWS architecture"><figcaption>USER → PUBLIC ALB → WEB EC2 → INTERNAL ALB → APP EC2 → RDS MYSQL</figcaption></figure>
+ <div class="info-strip"><b>Request flow</b><p>The public ALB receives the user's request and forwards it to Apache on the Web Server. Apache serves the frontend and proxies API requests to the internal ALB. The Flask backend then accesses the private RDS database and returns the response.</p></div>
+</div></section>
+
+<section class="section" id="vpc"><div class="container">
+ <div class="section-title"><div><label>03 / NETWORK FOUNDATION</label><h2>VPC & Subnet Architecture</h2></div><p>The VPC is divided into public and private subnets across two Availability Zones for network separation.</p></div>
+ <figure class="architecture-frame"><img src="diagrams/02-vpc-network.svg" alt="VPC network layout with six subnets"><figcaption>THREE-TIER-VPC · 10.0.0.0/16 · SIX SUBNETS · TWO AVAILABILITY ZONES</figcaption></figure>
+ <div class="detail-cards">
+  <article><h3>Public Subnets</h3><p>Two public subnets provide placement for the internet-facing load balancer and Web tier. The public route table points internet traffic to the Internet Gateway.</p></article>
+  <article><h3>Private App Subnets</h3><p>Two private subnets are configured for application resources. Their route tables use the NAT Gateway for outbound internet access.</p></article>
+  <article><h3>Private DB Subnets</h3><p>Two private database subnets are included in the RDS subnet group. Database access is restricted to the application tier.</p></article>
+ </div>
+</div></section>
+
+<section class="section section-dark" id="compute"><div class="container">
+ <div class="section-title"><div><label>04 / TRAFFIC MANAGEMENT</label><h2>Load Balancers & EC2</h2></div><p>Separate public and private load balancers direct requests to the correct target groups.</p></div>
+ <figure class="architecture-frame"><img src="diagrams/03-load-balancers-compute.svg" alt="Load balancers and EC2 architecture"><figcaption>PUBLIC ALB · FRONTEND TARGET GROUP · INTERNAL ALB · BACKEND TARGET GROUP</figcaption></figure>
+ <div class="detail-cards">
+  <article><h3>Frontend Target Group</h3><p>HTTP port 80 · Health check path <code>/</code> · Registered Web Server instance.</p></article>
+  <article><h3>Backend Target Group</h3><p>HTTP port 5000 · Health check path <code>/login</code> · Registered App Server instance.</p></article>
+  <article><h3>Apache Reverse Proxy</h3><p>Apache serves static files and forwards requests under <code>/api/</code> to the Internal ALB.</p></article>
+ </div>
+</div></section>
+
+<section class="section" id="database"><div class="container">
+ <div class="section-title"><div><label>05 / DATA PROTECTION</label><h2>Database & Security Design</h2></div><p>Database connectivity is restricted so only the backend application tier can reach MySQL.</p></div>
+ <figure class="architecture-frame"><img src="diagrams/04-database-security.svg" alt="Database connectivity and security groups"><figcaption>PRIVATE RDS MYSQL · SECURITY GROUP CONTROLS · APP-TO-DATABASE ACCESS</figcaption></figure>
+ <div class="detail-cards">
+  <article><h3>Amazon RDS for MySQL</h3><p>Managed MySQL database deployed using a DB subnet group, with public accessibility disabled.</p></article>
+  <article><h3>Security Groups</h3><p>Traffic is allowed only on required ports between the public ALB, web server, internal ALB, app server and database.</p></article>
+  <article><h3>IAM & Systems Manager</h3><p>An EC2 IAM role with Systems Manager permissions enables secure Session Manager access.</p></article>
+ </div>
+</div></section>
+
+<section class="section section-dark" id="services"><div class="container">
+ <div class="section-title"><div><label>06 / AWS TOOLKIT</label><h2>AWS Services Used</h2></div><p>Core services configured and used during the implementation.</p></div>
+ <div class="service-grid">
+  <article><b>Amazon VPC</b><p>Created a dedicated network (10.0.0.0/16) to keep the project resources inside one controlled AWS network. DNS resolution and DNS hostnames were enabled.</p></article>
+  <article><b>Subnets & Route Tables</b><p>Created six subnets across two Availability Zones: two public Web subnets, two private App subnets and two private DB subnets. Route tables control how each tier reaches other networks.</p></article>
+  <article><b>Internet Gateway</b><p>Attached an Internet Gateway to the VPC and added a 0.0.0.0/0 route to the public route table so internet-facing resources can communicate with the internet.</p></article>
+  <article><b>NAT Gateway</b><p>Placed a NAT Gateway in a public subnet and routed private App subnet outbound traffic through it. Private instances do not need public IP addresses for outbound updates.</p></article>
+  <article><b>Amazon EC2</b><p>Launched Amazon Linux 2023 EC2 instances. One runs Apache and the static frontend; the private instance runs the Python Flask API.</p></article>
+  <article><b>Application Load Balancer</b><p>Configured an internet-facing Public ALB for web traffic and an internal ALB for API traffic. Target groups use health checks to verify the registered EC2 instances.</p></article>
+  <article><b>Amazon RDS – MySQL</b><p>Created a private MySQL database using an RDS DB subnet group across the two DB subnets. Public accessibility is disabled; the App Server connects on port 3306.</p></article>
+  <article><b>Amazon Route 53</b><p>Configured a DNS record for the project subdomain in the existing hosted zone so visitors can reach the Public Application Load Balancer using a readable domain name.</p></article>
+  <article><b>AWS Certificate Manager</b><p>Requested and DNS-validated an SSL/TLS certificate, then attached it to the Public ALB HTTPS listener on port 443. HTTP port 80 is also configured.</p></article>
+  <article><b>AWS IAM</b><p>Created an EC2 IAM role and attached the Systems Manager core policy. This allows browser-based Session Manager access without opening SSH to the internet.</p></article>
+  <article><b>AWS Systems Manager</b><p>Used Session Manager to open secure terminal sessions to the Web and App EC2 instances from the AWS Console, simplifying administration and troubleshooting.</p></article>
+  <article><b>Security Groups</b><p>Created separate security groups and allowed only required traffic: web access from the Public ALB, API traffic from the Internal ALB and MySQL traffic from the App Server security group.</p></article>
+ </div>
+</div></section>
+
+<section class="section workflow-section"><div class="container">
+ <div class="section-title"><div><label>07 / APPLICATION FLOW</label><h2>How the Application Works</h2></div><p>Step-by-step flow of a request from a user's browser to the database.</p></div>
+ <div class="flow-grid">
+  <article><span>01</span><h3>User Browser</h3><p>Opens the website using HTTPS.</p></article>
+  <article><span>02</span><h3>Public ALB</h3><p>Routes traffic to the Web Server target group.</p></article>
+  <article><span>03</span><h3>Apache Web Server</h3><p>Serves frontend files and forwards API requests.</p></article>
+  <article><span>04</span><h3>Internal ALB</h3><p>Routes API traffic to the private App Server.</p></article>
+  <article><span>05</span><h3>Flask API</h3><p>Processes the request and queries MySQL.</p></article>
+  <article><span>06</span><h3>RDS MySQL</h3><p>Returns database results to the application.</p></article>
+ </div>
+</div></section>
+
+<section class="section validation"><div class="container">
+ <div class="section-title"><div><label>08 / DEPLOYMENT CHECKS</label><h2>Testing & Results</h2></div><p>Validation checks performed after configuring the infrastructure and application.</p></div>
+ <div class="test-list">
+  <div><span>✓</span> Apache web page response <b>Verified</b></div>
+  <div><span>✓</span> Flask backend API response <b>Verified</b></div>
+  <div><span>✓</span> RDS MySQL connectivity <b>Successful</b></div>
+  <div><span>✓</span> Frontend target group health <b>Healthy</b></div>
+  <div><span>✓</span> Backend target group health <b>Healthy</b></div>
+  <div><span>✓</span> HTTPS website access <b>Verified</b></div>
+  <div><span>✓</span> Frontend-to-backend API flow <b>Verified</b></div>
+ </div>
+ <p class="accuracy-note">Implementation scope: Six subnets are configured across two Availability Zones. The current deployment uses one Web EC2 instance, one App EC2 instance and one RDS MySQL instance. Auto Scaling, standby database, read replicas and automatic failover are not part of this implementation.</p>
+</div></section>
+
+<section class="section about"><div class="container about-inner">
+ <div><label>ABOUT THE DEVELOPER</label><h2>NexaCloud</h2><p>Aspiring Cloud Support Engineer building practical skills through AWS projects. This implementation strengthened my understanding of cloud networking, Linux administration, EC2, load balancing, database connectivity, DNS, HTTPS and troubleshooting.</p></div>
+ <div class="skill-panel"><h3>Technical Skills Practised</h3><div><span>AWS Fundamentals</span><span>VPC & Subnets</span><span>EC2 & Linux</span><span>Apache</span><span>Python & Flask</span><span>MySQL</span><span>ALB</span><span>Route 53</span><span>ACM / HTTPS</span><span>Troubleshooting</span></div></div>
+</div></section>
+</main>
+<footer><img src="assets/nexacloud-logo.png" alt="NexaCloud"><p>NEXACLOUD ARCHITECTURE</p><small>AWS Three-Tier Web Application Project</small><div>© <span id="year"></span> NexaCloud. All Rights Reserved.</div></footer>
+<button id="backTop" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body></html>
