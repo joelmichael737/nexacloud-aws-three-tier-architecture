@@ -12,7 +12,7 @@ The architecture separates the application into three independent layers: Presen
 
 ## Architecture Overview
 
-![AWS Three-Tier Architecture](architecture/AWS_Three_Tier_Architecture.png)
+![AWS Three-Tier Architecture](architecture/AWS_Three_Tier_Architecture.png) 
 
 ## Architecture Components
 
