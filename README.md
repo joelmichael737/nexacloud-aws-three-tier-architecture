@@ -51,9 +51,53 @@ The project follows a three-tier architecture:
 nexacloud-aws-three-tier-architecture/
 │
 ├── architecture/
+│   ├── AWS_Three_Tier_Architecture.png
+│   ├── AWS_Project_Flow.png
+│   └── AWS_Network_Architecture.png
+│
 ├── application/
+│   ├── frontend/
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   └── script.js
+│   │
+│   └── backend/
+│       ├── app.py
+│       └── requirements.txt
+│
+├── database/
+│   ├── commands.sql
+│   └── database-schema.md
+│
 ├── documentation/
+│   ├── project-overview.md
+│   ├── aws-infrastructure-setup.md
+│   ├── vpc-and-subnet-configuration.md
+│   ├── load-balancer-configuration.md
+│   ├── ec2-configuration.md
+│   ├── rds-database-configuration.md
+│   ├── security-groups-configuration.md
+│   ├── domain-and-ssl-configuration.md
+│   └── deployment-guide.md
+│
+├── scripts/
+│   ├── web-server-setup.sh
+│   ├── app-server-setup.sh
+│   └── database-setup.sh
+│
 ├── screenshots/
+│   ├── vpc/
+│   ├── ec2/
+│   ├── load-balancers/
+│   ├── rds/
+│   ├── security-groups/
+│   ├── route53-acm/
+│   └── website/
+│
+├── videos/
+│   ├── AWS_Services_Used_For_Three_Tier_Project.mp4
+│   └── NEXACLOUD_Three_Tier_Project.mp4
+│
 └── README.md
 ```
 
