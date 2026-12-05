@@ -14,10 +14,10 @@ CORS(app, resources={
 })
 
 db_config = {
-    "host": os.environ.get("DB_HOST"),
-    "user": os.environ.get("DB_USER"),
-    "password": os.environ.get("DB_PASSWORD"),
-    "database": os.environ.get("DB_NAME"),
+    "host": os.environ.get("three-tier-db.c34cemqus2qq.ap-southeast-2.rds.amazonaws.com"),
+    "user": os.environ.get("threetieradmin"),
+    "password": os.environ.get("nothing07#&"),
+    "database": os.environ.get("appdb"),
     "connection_timeout": 10
 }
 
