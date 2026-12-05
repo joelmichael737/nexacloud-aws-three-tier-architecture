@@ -1,112 +1,101 @@
-# NEXACLOUD – AWS Three-Tier Architecture
+# AWS Three-Tier Web Application Architecture
 
 ## Project Overview
-NEXACLOUD is an AWS-based Three-Tier Web Application designed to demonstrate a scalable, secure, and highly available cloud architecture.
 
-The application separates the frontend, application, and database layers using AWS services.
+This project demonstrates the implementation of a Three-Tier Web Application Architecture using Amazon Web Services (AWS).
 
-## Architecture
+The architecture separates the application into three independent layers: Presentation, Application, and Database. It is designed to provide better security, scalability, and maintainability.
 
-The project follows a three-tier architecture:
+**AWS Region:** Asia Pacific (Sydney) – `ap-southeast-2`
 
-1. **Presentation Layer:** Frontend hosted on an Amazon EC2 instance.
-2. **Application Layer:** Python Flask application hosted on a private EC2 instance.
-3. **Database Layer:** Amazon RDS MySQL in private subnets.
+**Live Project:** https://three-tier.joelcloud.co.in
+
+## Architecture Overview
+
+![AWS Three-Tier VPC Architecture](architecture/AWS_Three_Tier_VPC_Architecture.png)
+
+## Architecture Components
+
+### 1. Presentation Layer
+- Amazon EC2 Web Server
+- Public Application Load Balancer
+- Public Subnets
+- HTML, CSS and JavaScript
+
+### 2. Application Layer
+- Amazon EC2 Application Server
+- Internal Application Load Balancer
+- Python Flask Application
+- Private Application Subnets
+
+### 3. Database Layer
+- Amazon RDS
+- MySQL Database
+- Private Database Subnets
 
 ## AWS Services Used
 
-- Amazon VPC
-- Public and Private Subnets
-- Amazon EC2
-- Application Load Balancer (ALB)
-- Amazon RDS – MySQL
-- NAT Gateway
-- Internet Gateway
-- Security Groups
-- AWS IAM
-- Amazon Route 53
-- AWS Certificate Manager (ACM)
+| AWS Service | Purpose |
+|---|---|
+| Amazon VPC | Network isolation |
+| Amazon EC2 | Hosting web and application servers |
+| Application Load Balancer | Traffic distribution |
+| Amazon RDS | Managed MySQL database |
+| NAT Gateway | Outbound internet connectivity for private resources |
+| Internet Gateway | Internet connectivity for public resources |
+| AWS IAM | Identity and access management |
+| Security Groups | Network-level access control |
+| Amazon Route 53 | DNS management |
+| AWS Certificate Manager | SSL/TLS certificates |
 
 ## Technologies Used
 
 - Python
 - Flask
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 - MySQL
-
-## Key Features
-
-- Three-tier architecture implementation
-- Public and private subnet separation
-- Load balancing for frontend and backend traffic
-- Private database connectivity
-- Security Group-based access control
-- Domain configuration and HTTPS support
 
 ## Repository Structure
 
 ```text
 nexacloud-aws-three-tier-architecture/
 │
-├── architecture/
-│   ├── AWS_Three_Tier_Architecture.png
-│   ├── AWS_Project_Flow.png
-│   └── AWS_Network_Architecture.png
-│
 ├── application/
 │   ├── frontend/
-│   │   ├── index.html
-│   │   ├── styles.css
-│   │   └── script.js
-│   │
 │   └── backend/
-│       ├── app.py
-│       └── requirements.txt
 │
+├── architecture/
 ├── database/
-│   ├── commands.sql
-│   └── database-schema.md
-│
 ├── documentation/
-│   ├── project-overview.md
-│   ├── aws-infrastructure-setup.md
-│   ├── vpc-and-subnet-configuration.md
-│   ├── load-balancer-configuration.md
-│   ├── ec2-configuration.md
-│   ├── rds-database-configuration.md
-│   ├── security-groups-configuration.md
-│   ├── domain-and-ssl-configuration.md
-│   └── deployment-guide.md
-│
-├── scripts/
-│   ├── web-server-setup.sh
-│   ├── app-server-setup.sh
-│   └── database-setup.sh
-│
 ├── screenshots/
-│   ├── vpc/
-│   ├── ec2/
-│   ├── load-balancers/
-│   ├── rds/
-│   ├── security-groups/
-│   ├── route53-acm/
-│   └── website/
-│
+├── scripts/
 ├── videos/
-│   ├── AWS_Services_Used_For_Three_Tier_Project.mp4
-│   └── NEXACLOUD_Three_Tier_Project.mp4
-│
 └── README.md
 ```
 
-## Project Objective
+## Application Workflow
 
-To gain practical experience in designing, deploying, and managing a multi-tier web application using AWS cloud services.
+1. Users access the application through the domain.
+2. The Public Application Load Balancer routes requests to the Web Server.
+3. The frontend communicates with the backend through the Internal Application Load Balancer.
+4. The Flask application processes requests.
+5. The backend connects to the private Amazon RDS MySQL database.
+6. The response is returned to the frontend.
+
+## Project Objectives
+
+- Implement AWS Three-Tier Architecture.
+- Configure public and private subnets.
+- Deploy web and application servers using EC2.
+- Configure public and internal load balancers.
+- Integrate Amazon RDS MySQL.
+- Implement network security using Security Groups.
+- Configure domain and HTTPS access.
 
 ## Author
 
-Joel Kingsley G
+Joel Michael
 
-**Project:** NEXACLOUD – AWS Three-Tier Architecture
+**Project:** AWS Three-Tier Web Application Architecture
