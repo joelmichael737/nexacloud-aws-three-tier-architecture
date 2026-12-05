@@ -1,71 +1,56 @@
-# Database Configuration – Amazon RDS MySQL
+# Database – NEXACLOUD AWS Three-Tier Architecture
 
 ## Overview
 
-This directory contains database-related information for the AWS Three-Tier Web Application project.
+This folder contains the database configuration and SQL scripts used in the NEXACLOUD AWS Three-Tier Web Application project.
 
-Amazon RDS for MySQL is used as the database layer. The database is deployed in private subnets inside the AWS VPC in the Sydney Region.
+The application uses **Amazon RDS for MySQL** as its database service. The database is deployed in private database subnets within the AWS VPC.
 
-## Database Details
+## Database Configuration
 
-| Configuration | Value |
+| Property | Details |
 |---|---|
-| AWS Service | Amazon RDS |
+| Database Service | Amazon RDS |
 | Database Engine | MySQL |
-| DB Identifier | three-tier-db |
-| Database Name | appdb |
-| Port | 3306 |
-| AWS Region | ap-southeast-2 |
-| Public Access | No |
+| DB Identifier | `three-tier-db` |
+| Database Name | `appdb` |
+| Port | `3306` |
+| AWS Region | Asia Pacific (Sydney) – `ap-southeast-2` |
+| Deployment | Private Subnets |
 
-## Database Architecture
+## Database Structure
 
-- Amazon RDS hosts the MySQL database.
-- The database is placed in private database subnets.
-- The application server connects to RDS through private networking.
-- Database access is controlled using the DB Security Group.
-- MySQL traffic is allowed on TCP port 3306 from the application server security group.
+### Database: `appdb`
 
-## Database Schema
-
-### Table: users
+### Table: `users`
 
 | Column | Data Type | Description |
 |---|---|---|
-| id | INT | Primary key with auto increment |
-| username | VARCHAR(50) | User name |
-| password | VARCHAR(255) | Demo password field |
+| id | INT | Primary key with auto-increment |
+| username | VARCHAR(50) | User's username |
+| password | VARCHAR(255) | User password field |
 | email | VARCHAR(100) | User email address |
 
-## SQL Operations
+## Files in This Folder
 
-The database setup includes:
+- **`commands.sql`** – SQL commands for database creation, table creation, inserting demo records, and retrieving records.
+- **`database-schema.md`** – Documentation of the database structure, table, and columns.
 
-1. Connect to the Amazon RDS MySQL endpoint.
-2. Select the `appdb` database.
-3. Create the `users` table.
-4. Insert sample user records.
-5. Retrieve records using a SELECT query.
+## Database Connectivity
 
-## Application Connectivity
+The private application server connects to the Amazon RDS MySQL database using the database endpoint and configured credentials.
 
-The Python Flask application connects to Amazon RDS using:
-
-- Database engine: MySQL
-- Host: RDS endpoint
-- Port: 3306
-- Database: appdb
-
-Database credentials should be configured securely on the application server. Never commit actual passwords or sensitive credentials to GitHub.
+The database security group allows MySQL traffic on port `3306` only from the application server's security group.
 
 ## Security
 
-- RDS is configured without public access.
-- Database traffic is restricted through the DB Security Group.
-- Only the application tier should be permitted to connect to MySQL.
-- Use securely stored credentials.
-- For production applications, store password hashes instead of plain-text passwords.
+- The RDS database is deployed in private subnets.
+- Public access is disabled.
+- Database access is restricted through security groups.
+- Database credentials are configured separately from the application source code.
+- Passwords should be securely hashed in a real application.
+- No real database passwords or sensitive credentials should be uploaded to GitHub.
 
-## Project Region
+## Important Note
 
-Asia Pacific (Sydney) – `ap-southeast-2`
+The SQL file contains demo placeholder values. Replace them with suitable demo data only when needed. Never upload production credentials or real user passwords to a public repository.
