@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1568" height="985" viewBox="0 0 1568 985">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06182b"/>
+      <stop offset="1" stop-color="#071d34"/>
+    </linearGradient>
+    <linearGradient id="webFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2944"/><stop offset="1" stop-color="#102f4d"/>
+    </linearGradient>
+    <linearGradient id="appFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07343c"/><stop offset="1" stop-color="#0b3c43"/>
+    </linearGradient>
+    <linearGradient id="dbFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#242044"/><stop offset="1" stop-color="#28234e"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#43c9f4"/>
+    </marker>
+  </defs>
+
+  <rect width="1568" height="985" rx="28" fill="url(#bg)"/>
+  <text x="81" y="61" fill="#28c8ef" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">NEXACLOUD • AWS SYDNEY REGION</text>
+
+  <rect x="49" y="100" width="1470" height="839" rx="27" fill="none" stroke="#286487" stroke-width="3"/>
+  <text x="96" y="151" fill="#9bdcf7" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">THREE-TIER VPC • 10.0.0.0/16</text>
+
+  <!-- Public load balancer -->
+  <rect x="531" y="179" width="507" height="106" rx="22" fill="#103c5a" stroke="#14c5e9" stroke-width="3"/>
+  <text x="784" y="224" text-anchor="middle" fill="#f2f6ff" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700">Internet-facing Public ALB</text>
+  <text x="784" y="260" text-anchor="middle" fill="#c9e5f4" font-family="Arial, Helvetica, sans-serif" font-size="18">HTTP :80 • HTTPS :443</text>
+  <path d="M784 286 L784 334" fill="none" stroke="#43c9f4" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Tier containers -->
+  <rect x="94" y="352" width="405" height="438" rx="22" fill="url(#webFill)" stroke="#0da8e9" stroke-width="3"/>
+  <rect x="582" y="352" width="405" height="438" rx="22" fill="url(#appFill)" stroke="#08c7c8" stroke-width="3"/>
+  <rect x="1070" y="352" width="405" height="438" rx="22" fill="url(#dbFill)" stroke="#9a78ff" stroke-width="3"/>
+
+  <text x="296" y="398" text-anchor="middle" fill="#45c7ff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">WEB TIER • PUBLIC</text>
+  <text x="784" y="398" text-anchor="middle" fill="#50e5e5" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">APPLICATION TIER • PRIVATE</text>
+  <text x="1272" y="398" text-anchor="middle" fill="#b9a5ff" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">DATABASE TIER • PRIVATE</text>
+
+  <!-- Web EC2 -->
+  <rect x="140" y="486" width="315" height="174" rx="18" fill="#123c5d" stroke="#0da8e9" stroke-width="3"/>
+  <text x="297" y="537" text-anchor="middle" fill="#f2f6ff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">Web Server • EC2</text>
+  <text x="297" y="581" text-anchor="middle" fill="#d5e9f7" font-family="Arial, Helvetica, sans-serif" font-size="17">Amazon Linux 2023 • Apache</text>
+  <text x="297" y="617" text-anchor="middle" fill="#d5e9f7" font-family="Arial, Helvetica, sans-serif" font-size="17">HTML • CSS • JavaScript</text>
+
+  <!-- Internal ALB and App EC2 -->
+  <rect x="627" y="452" width="316" height="90" rx="17" fill="#0a3a42" stroke="#08c7c8" stroke-width="3"/>
+  <text x="785" y="508" text-anchor="middle" fill="#f2f6ff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Internal Application Load Balancer</text>
+  <path d="M785 543 L785 585" fill="none" stroke="#43c9f4" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="627" y="598" width="316" height="140" rx="18" fill="#10434a" stroke="#08c7c8" stroke-width="3"/>
+  <text x="785" y="648" text-anchor="middle" fill="#f2f6ff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700">App Server • EC2</text>
+  <text x="785" y="690" text-anchor="middle" fill="#d5f0f1" font-family="Arial, Helvetica, sans-serif" font-size="17">Python • Flask API • :5000</text>
+
+  <!-- Database -->
+  <rect x="1115" y="520" width="314" height="174" rx="18" fill="#29264f" stroke="#9a78ff" stroke-width="3"/>
+  <text x="1272" y="571" text-anchor="middle" fill="#f2f6ff" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Amazon RDS • MySQL</text>
+  <text x="1272" y="615" text-anchor="middle" fill="#e0dcf7" font-family="Arial, Helvetica, sans-serif" font-size="17">Managed relational database</text>
+  <text x="1272" y="651" text-anchor="middle" fill="#e0dcf7" font-family="Arial, Helvetica, sans-serif" font-size="17">MySQL port :3306</text>
+
+  <!-- Tier connections -->
+  <path d="M499 572 L615 502" fill="none" stroke="#43c9f4" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M987 665 L1100 611" fill="none" stroke="#43c9f4" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="784" y="852" text-anchor="middle" fill="#c2dced" font-family="Arial, Helvetica, sans-serif" font-size="17">Route 53 DNS • ACM SSL/TLS • Security Groups • IAM / Systems Manager</text>
+  <text x="784" y="905" text-anchor="middle" fill="#2ed0f3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">USER → PUBLIC ALB → WEB EC2 → INTERNAL ALB → APP EC2 → RDS MYSQL</text>
+</svg>
